@@ -1,5 +1,7 @@
 # Smart Parking Management System
 
+![Car park photo with 16 of 70 free spaces outlined in green](docs/screenshot.jpg)
+
 Counts free parking spaces from a camera, reads number plates, and logs vehicles in and out.
 
 ## How it works

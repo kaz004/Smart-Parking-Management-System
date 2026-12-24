@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Webcam from "react-webcam";
 import axios from 'axios';
-import './scans.css';
 
 const LicensePlateScanner = () => {
     const webcamRef = useRef(null);
@@ -71,53 +70,47 @@ const LicensePlateScanner = () => {
     }, [webcamRef]);
 
     return (
-        <div className="container">
-            <div className="webcam-container">
-                <Webcam 
-                    audio={false} 
-                    ref={webcamRef} 
-                    screenshotFormat="image/jpeg" 
-                    videoConstraints={{
-                        width: 640,
-                        height: 480,
-                    }}
-                />
-                <button onClick={takeScreenshotAndScan}>SCAN</button>
-                <button onClick={addLicensePlate}>ADD</button>
-                {error && <p style={{ color: 'red' }}>{error}</p>}
-                {result && <div className="result-box">{result}</div>}
-            </div>
-            <div className="form-container">
-                <form onSubmit={handleSave}>
+        <main className="page">
+            <h1>Scan a plate</h1>
+            <div className="columns">
+                <section className="card">
+                    <div className="camera">
+                        <Webcam audio={false} ref={webcamRef} screenshotFormat="image/jpeg" videoConstraints={{ width: 640, height: 480 }} />
+                    </div>
+                    <div className="actions">
+                        <button type="button" className="button primary" onClick={takeScreenshotAndScan}>Scan plate</button>
+                        <button type="button" className="button" onClick={addLicensePlate} disabled={!result}>Use this plate</button>
+                    </div>
+                    {result && <p className="plate" role="status">{result}</p>}
+                    {error && <p className="message error" role="alert">{error}</p>}
+                </section>
+                <form className="card form" onSubmit={handleSave}>
+                    <h2>New entry</h2>
                     <label>
-                        Name:
-                        <input type="text" value={name} onChange={e => setName(e.target.value)} />
+                        Name
+                        <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
                     </label>
                     <label>
-                        In/Out:
-                        <select value={inOut} onChange={e => setInOut(e.target.value)}>
-                            <option defaultValue={""} value="">select</option>
-                            <option value="in">In</option>
-                            <option value="out">Out</option>
+                        Direction
+                        <select value={inOut} onChange={(e) => setInOut(e.target.value)} required>
+                            <option value="">Choose one</option>
+                            <option value="in">Coming in</option>
+                            <option value="out">Going out</option>
                         </select>
                     </label>
                     <label>
-                        License Plate Number:
-                        <input type="text" value={licensePlate} readOnly />
+                        Number plate
+                        <input type="text" value={licensePlate} placeholder="Scan a plate to fill this in" readOnly />
                     </label>
-                    <label>
-                        Time:
-                        <input type="text" value={time} readOnly />
-                    </label>
-                    <label>
-                        Date:
-                        <input type="text" value={date} readOnly />
-                    </label>
-                    <button type="submit">Save</button>
-                    {saved && <p role="status">Saved.</p>}
+                    <div className="pair">
+                        <label>Time<input type="text" value={time} readOnly /></label>
+                        <label>Date<input type="text" value={date} readOnly /></label>
+                    </div>
+                    <button type="submit" className="button primary" disabled={!licensePlate}>Save entry</button>
+                    {saved && <p role="status">Entry saved</p>}
                 </form>
             </div>
-        </div>
+        </main>
     );
 };
 
