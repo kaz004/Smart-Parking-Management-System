@@ -1,70 +1,57 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react/prop-types */
+import { useEffect, useState } from 'react';
 import axios from 'axios';
-import './History.css';
 
-const DataDisplay = () => {
-    const [data, setData] = useState({ in: [], out: [] });
-
-    useEffect(() => {
-        axios.get('http://127.0.0.1:5002/data')
-            .then(response => {
-                setData(response.data);
-            })
-            .catch(error => {
-                console.error('Error fetching data: ', error);
-            });
-    }, []);
-
-    return (
-        <div className="container">
-            <div className="in-section">
-                <h2><button className="in-button">IN</button></h2>
-                <table className="in-table styled-table">
-                    <thead>
-                        <tr className="active-row">
-                            <th>Name</th>
-                            <th>License Plate</th>
-                            <th>Time</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.in.map((item, index) => (
-                            <tr key={index}>
-                                <td>{item.name}</td>
-                                <td>{item.licensePlate}</td>
-                                <td>{item.time}</td>
-                                <td>{item.date}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-            <div className="out-section">
-                <h2><button className="out-button">OUT</button></h2>
-                <table className="out-table styled-table">
-                    <thead>
-                        <tr className="active-row">
-                            <th>Name</th>
-                            <th>License Plate</th>
-                            <th>Time</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.out.map((item, index) => (
-                            <tr key={index}>
-                                <td>{item.name}</td>
-                                <td>{item.licensePlate}</td>
-                                <td>{item.time}</td>
-                                <td>{item.date}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+function Entries({ title, rows }) {
+  return (
+    <section className="card">
+      <h2>{title}</h2>
+      {rows.length === 0 ? (
+        <p className="message">No entries yet</p>
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Number plate</th><th>Time</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={index}>
+                  <td>{row.name}</td>
+                  <td>{row.licensePlate}</td>
+                  <td>{row.time}</td>
+                  <td>{row.date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-    );
-};
+      )}
+    </section>
+  );
+}
 
-export default DataDisplay;
+function History() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    axios.get('http://127.0.0.1:5002/data').then((response) => setData(response.data)).catch(() => setError(true));
+  }, []);
+
+  return (
+    <main className="page">
+      <h1>History</h1>
+      {error && <p className="message error" role="alert">Could not load entries. Start the records server (port 5002) and reload.</p>}
+      {!error && !data && <p className="message">Loading entries</p>}
+      {data && (
+        <div className="columns">
+          <Entries title="Coming in" rows={data.in} />
+          <Entries title="Going out" rows={data.out} />
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default History;

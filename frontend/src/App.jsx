@@ -1,8 +1,7 @@
-import './App.css';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Reports from './pages/Reports';
-import LicensePlateScanner from './pages/scans';
+import LicensePlateScanner from './pages/Scanner';
 import DataDisplay from './pages/History';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
@@ -15,7 +14,7 @@ function App() {
         <Route path='/' element={<Home />} />
         <Route path='/reports' element={<Reports />} />
         <Route path='/scans' element={<LicensePlateScanner />} />
-        <Route path='/History' element={<DataDisplay />} />
+        <Route path='/history' element={<DataDisplay />} />
       </Routes>
     </Router>
   );
