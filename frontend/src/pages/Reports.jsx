@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import io from 'socket.io-client';
-import './Reports.css';
 
 const FRAME_INTERVAL_MS = 500;
 
@@ -46,14 +45,17 @@ function Reports() {
   }, []);
 
   return (
-    <div className="reports-container">
-      <video ref={videoRef} autoPlay muted playsInline className="video-cam" />
-      {report && <img src={`data:image/jpeg;base64,${report.image}`} alt="Car park with free spaces outlined in green" className="processed-cam" />}
-      <h1 className="free-space-text">
-        Free parking spaces: {report ? `${report.freeSpaces} of ${report.totalSpaces}` : 'waiting for camera'}
-      </h1>
-      {error && <p role="alert">{error}</p>}
-    </div>
+    <main className="page">
+      <h1>Free spaces</h1>
+      <p className="count" role="status">
+        {report ? report.freeSpaces : '–'} <small>{report ? `of ${report.totalSpaces}` : 'waiting for the camera'}</small>
+      </p>
+      {error && <p className="message error" role="alert">{error}</p>}
+      <video ref={videoRef} autoPlay muted playsInline className="hidden" />
+      <div className="camera wide">
+        {report && <img src={`data:image/jpeg;base64,${report.image}`} alt="Car park with free spaces outlined in green" />}
+      </div>
+    </main>
   );
 }
 
